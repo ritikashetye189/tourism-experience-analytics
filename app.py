@@ -133,10 +133,7 @@ p, label, span, li {
     color: #163A5F !important;
 }
 
-/* Improve text inside dark feature cards */
-.stMarkdown div[style*="background-color"] {
-    color: #FFFFFF !important;
-}
+
 
 /* Light prediction result boxes */
 [data-testid="stAlert"] {
@@ -315,8 +312,6 @@ if page == "Rating Prediction":
         prediction = rating_model.predict(input_data)[0]
 
         prediction = max(1, min(5, prediction))
-
-       
     
         st.markdown(f'<div style="background-color:#E2F3E9; color:#123D2A; padding:18px; border-radius:10px; font-weight:bold;">Predicted Attraction Rating: {prediction:.2f} / 5</div>', unsafe_allow_html=True)
 
@@ -404,8 +399,12 @@ if page == "Visit Mode Classification":
 
         prediction = classification_model.predict(input_data)[0]
 
-        st.success(f"Predicted Visit Mode: {prediction}")
-
+        st.markdown(
+    f'<div style="background-color:#E2F3E9; color:#123D2A; '
+    f'padding:18px; border-radius:10px; font-weight:bold;">'
+    f'Predicted Visit Mode: {prediction}</div>',
+    unsafe_allow_html=True
+)
 # Attraction Recommendation Page
 if page == "Attraction Recommendation":
 
