@@ -40,6 +40,7 @@ st.success("All models and datasets loaded successfully!")
 
 # Custom Styling
 
+
 st.markdown("""
 <style>
 .stApp {
@@ -51,35 +52,54 @@ h1, h2, h3, h4 {
     color: #163A5F !important;
 }
 
+/* General text */
 p, label, span, li {
     color: #263445;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #E3EDF5;
+    background-color: #DCE8F2;
 }
-
 [data-testid="stSidebar"] * {
     color: #163A5F !important;
 }
 
 /* Metric cards */
-[data-testid="stMetricValue"] {
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    padding: 15px;
+    border-radius: 10px;
+}
+[data-testid="stMetricValue"],
+[data-testid="stMetricLabel"] {
     color: #163A5F !important;
 }
 
-/* Dataframes and tables */
+/* Input boxes */
+.stSelectbox div[data-baseweb="select"],
+.stTextInput input,
+.stNumberInput input {
+    background-color: #FFFFFF !important;
+    color: #163A5F !important;
+}
+
+/* Data tables */
 [data-testid="stDataFrame"] {
-    color: #1B263B;
+    background-color: #FFFFFF;
 }
 
-/* Input labels */
-.stSelectbox label, .stTextInput label {
-    color: #163A5F !important;
+/* Buttons */
+.stButton button {
+    background-color: #163A5F;
+    color: #FFFFFF !important;
+}
+.stButton button p {
+    color: #FFFFFF !important;
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 # Main heading
 st.title("🌍 Tourism Experience Analytics")
