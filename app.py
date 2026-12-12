@@ -36,7 +36,17 @@ master_df = pd.read_csv(
     os.path.join(BASE_DIR, "master_tourism_dataset.csv")
 )
 
-st.success("All models and datasets loaded successfully!")
+st.markdown("""
+<div style="
+    background-color: #E2F3E9;
+    color: #123D2A;
+    padding: 18px;
+    border-radius: 10px;
+    font-weight: bold;
+">
+    All models and datasets loaded successfully!
+</div>
+""", unsafe_allow_html=True)
 
 # Custom Styling
 
