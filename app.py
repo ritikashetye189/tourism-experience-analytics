@@ -39,16 +39,44 @@ master_df = pd.read_csv(
 st.success("All models and datasets loaded successfully!")
 
 # Custom Styling
+
 st.markdown("""
 <style>
 .stApp {
     background-color: #F5F7FA;
+    color: #1B263B;
 }
-h1 {
-    color: #163A5F;
+
+h1, h2, h3, h4 {
+    color: #163A5F !important;
 }
-h2, h3 {
-    color: #245B78;
+
+p, label, span, li {
+    color: #263445;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background-color: #E3EDF5;
+}
+
+[data-testid="stSidebar"] * {
+    color: #163A5F !important;
+}
+
+/* Metric cards */
+[data-testid="stMetricValue"] {
+    color: #163A5F !important;
+}
+
+/* Dataframes and tables */
+[data-testid="stDataFrame"] {
+    color: #1B263B;
+}
+
+/* Input labels */
+.stSelectbox label, .stTextInput label {
+    color: #163A5F !important;
 }
 </style>
 """, unsafe_allow_html=True)
