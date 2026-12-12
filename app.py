@@ -1,58 +1,73 @@
+
 import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
 import os
-# Page configuration
+
+# --------------------------------------------------
+# 1. PAGE CONFIGURATION
+# --------------------------------------------------
+
 st.set_page_config(
     page_title="Tourism Experience Analytics",
     page_icon="🌍",
     layout="wide",
     initial_sidebar_state="expanded"
 )
-# Project folder path
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Load saved machine learning models
-rating_model = joblib.load(
-    os.path.join(BASE_DIR, "best_rating_prediction_model.pkl")
-)
 
-classification_model = joblib.load(
-    os.path.join(BASE_DIR, "visit_mode_classification_model.pkl")
-)
+# --------------------------------------------------
+# 2. LOAD DATA AND MACHINE LEARNING MODELS
+# --------------------------------------------------
 
-# Load recommendation system
-recommendation_data = joblib.load(
-    os.path.join(BASE_DIR, "tourism_recommendation_system.pkl")
-)
+@st.cache_resource
+def load_models():
+    rating_model = joblib.load(
+        os.path.join(BASE_DIR, "best_rating_prediction_model.pkl")
+    )
 
-attraction_recommend_df = recommendation_data['attraction_data']
-tfidf = recommendation_data['tfidf_vectorizer']
-cosine_sim = recommendation_data['cosine_similarity']
+    classification_model = joblib.load(
+        os.path.join(BASE_DIR, "visit_mode_classification_model.pkl")
+    )
 
-# Load master dataset
-master_df = pd.read_csv(
-    os.path.join(BASE_DIR, "master_tourism_dataset.csv")
-)
+    recommendation_data = joblib.load(
+        os.path.join(BASE_DIR, "tourism_recommendation_system.pkl")
+    )
 
-st.markdown("""
-<div style="
-    background-color: #E2F3E9;
-    color: #123D2A;
-    padding: 18px;
-    border-radius: 10px;
-    font-weight: bold;
-">
-    All models and datasets loaded successfully!
-</div>
-""", unsafe_allow_html=True)
+    return rating_model, classification_model, recommendation_data
 
-# Custom Styling
 
+@st.cache_data
+def load_dataset():
+    return pd.read_csv(
+        os.path.join(BASE_DIR, "master_tourism_dataset.csv")
+    )
+
+
+try:
+    rating_model, classification_model, recommendation_data = load_models()
+    master_df = load_dataset()
+
+    attraction_recommend_df = recommendation_data["attraction_data"]
+    tfidf = recommendation_data["tfidf_vectorizer"]
+    cosine_sim = recommendation_data["cosine_similarity"]
+
+except Exception as e:
+    st.error("The application could not load its files.")
+    st.exception(e)
+    st.stop()
+
+
+# --------------------------------------------------
+# 3. CUSTOM STYLING
+# --------------------------------------------------
 
 st.markdown("""
 <style>
+
 .stApp {
     background-color: #F5F7FA;
     color: #1B263B;
@@ -62,94 +77,115 @@ h1, h2, h3, h4 {
     color: #163A5F !important;
 }
 
-/* General text */
-p, label, span, li {
+p, label, li {
     color: #263445;
 }
 
 /* Sidebar */
+
 [data-testid="stSidebar"] {
     background-color: #DCE8F2;
 }
+
 [data-testid="stSidebar"] * {
     color: #163A5F !important;
 }
 
 /* Metric cards */
+
 [data-testid="stMetric"] {
     background-color: #FFFFFF;
     padding: 15px;
     border-radius: 10px;
 }
+
 [data-testid="stMetricValue"],
 [data-testid="stMetricLabel"] {
     color: #163A5F !important;
 }
 
-/* Input boxes */
-.stSelectbox div[data-baseweb="select"],
-.stTextInput input,
-.stNumberInput input {
-    background-color: #FFFFFF !important;
-    color: #163A5F !important;
-}
+/* Dropdowns */
 
-/* Data tables */
-[data-testid="stDataFrame"] {
-    background-color: #FFFFFF;
-}
-
-/* Buttons */
-.stButton button {
-    background-color: #163A5F;
-    color: #FFFFFF !important;
-}
-.stButton button p {
-    color: #FFFFFF !important;
-}
-
-/* Make success and information messages readable */
-[data-testid="stAlert"] {
-    background-color: #E2F3E9 !important;
-}
-
-[data-testid="stAlert"] * {
-    color: #123D2A !important;
-}
-
-/* Make button text readable */
-.stButton button,
-.stButton button p,
-.stButton button span {
-    color: #FFFFFF !important;
-}
-
-/* Improve dropdown readability */
 [data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
+    background-color: #E3EDF5 !important;
+    border: 1px solid #B8CCDC !important;
 }
 
 [data-baseweb="select"] * {
     color: #163A5F !important;
 }
 
+/* Text input */
 
+.stTextInput input,
+.stNumberInput input {
+    background-color: #FFFFFF !important;
+    color: #163A5F !important;
+}
 
-/* Light prediction result boxes */
+/* Buttons */
+
+.stButton button {
+    background-color: #245B78 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px;
+}
+
+.stButton button p,
+.stButton button span {
+    color: #FFFFFF !important;
+}
+
+/* Streamlit alerts */
+
 [data-testid="stAlert"] {
     background-color: #E2F3E9 !important;
     border: 1px solid #A8D5B8 !important;
 }
 
-[data-testid="stAlert"] p {
+[data-testid="stAlert"] * {
     color: #123D2A !important;
-    font-weight: bold !important;
 }
+
+/* Dataframes */
+
+[data-testid="stDataFrame"] {
+    background-color: #FFFFFF;
+}
+
+/* Home feature cards */
+
+.feature-card {
+    background-color: #E3EDF5;
+    color: #163A5F;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #B8CCDC;
+}
+
+.feature-card h4 {
+    color: #163A5F !important;
+}
+
+/* Prediction result cards */
+
+.result-card {
+    background-color: #E2F3E9;
+    color: #123D2A;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #A8D5B8;
+    font-weight: bold;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# Main heading
+# --------------------------------------------------
+# 4. MAIN HEADING
+# --------------------------------------------------
+
 st.title("🌍 Tourism Experience Analytics")
 
 st.subheader(
@@ -162,7 +198,17 @@ st.write(
     "classify visitor preferences, and discover attractions."
 )
 
-# Sidebar Navigation
+st.markdown("""
+<div class="result-card">
+    All models and datasets loaded successfully!
+</div>
+""", unsafe_allow_html=True)
+
+
+# --------------------------------------------------
+# 5. SIDEBAR NAVIGATION
+# --------------------------------------------------
+
 st.sidebar.title("Navigation")
 
 page = st.sidebar.radio(
@@ -176,9 +222,13 @@ page = st.sidebar.radio(
     ]
 )
 
+
+# --------------------------------------------------
+# 6. HOME PAGE
+# --------------------------------------------------
+
 if page == "Home":
 
-    # Home Page Highlights
     st.divider()
     st.subheader("Explore Our Project Features")
 
@@ -186,31 +236,39 @@ if page == "Home":
 
     with col1:
         st.markdown("""
-        <div style="background-color:#E3EDF5; padding:18px;
-                    border-radius:10px; color:#163A5F;">
-            <h4 style="color:#163A5F !important;">⭐ Rating Prediction</h4>
+        <div class="feature-card">
+            <h4>⭐ Rating Prediction</h4>
         </div>
         """, unsafe_allow_html=True)
-        st.write("Predict tourism attraction ratings using Machine Learning.")
+
+        st.write(
+            "Predict tourism attraction ratings using Machine Learning."
+        )
 
     with col2:
         st.markdown("""
-        <div style="background-color:#E3EDF5; padding:18px;
-                    border-radius:10px; color:#163A5F;">
-            <h4 style="color:#163A5F !important;">👥 Visit Mode Classification</h4>
+        <div class="feature-card">
+            <h4>👥 Visit Mode Classification</h4>
         </div>
         """, unsafe_allow_html=True)
-        st.write("Predict visitor categories such as Family, Couples and Friends.")
+
+        st.write(
+            "Predict visitor categories such as Family, Couples and Friends."
+        )
 
     with col3:
         st.markdown("""
-        <div style="background-color:#E3EDF5; padding:18px;
-                    border-radius:10px; color:#163A5F;">
-            <h4 style="color:#163A5F !important;">🏝️ Attraction Recommendation</h4>
+        <div class="feature-card">
+            <h4>🏝️ Attraction Recommendation</h4>
         </div>
         """, unsafe_allow_html=True)
-        st.write("Discover popular attractions based on ratings and categories.")
+
+        st.write(
+            "Discover popular attractions based on ratings and categories."
+        )
+
     st.divider()
+
     st.subheader("Project Dataset Information")
 
     st.write("• Total Records: 52,930")
@@ -218,18 +276,36 @@ if page == "Home":
     st.write("• Total Attractions: 30")
     st.write("• Locations: Bali, Malang and Yogyakarta, Indonesia")
 
-# Data Overview Page
-if page == "Data Overview":
+
+# --------------------------------------------------
+# 7. DATA OVERVIEW PAGE
+# --------------------------------------------------
+
+elif page == "Data Overview":
 
     st.header("📊 Tourism Data Overview")
 
-    # Key Performance Indicators
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric("Total Transactions", f"{len(master_df):,}")
-    col2.metric("Total Users", f"{master_df['UserId'].nunique():,}")
-    col3.metric("Total Attractions", f"{master_df['AttractionId'].nunique():,}")
-    col4.metric("Average Rating", f"{master_df['Rating'].mean():.2f} / 5")
+    col1.metric(
+        "Total Transactions",
+        f"{len(master_df):,}"
+    )
+
+    col2.metric(
+        "Total Users",
+        f"{master_df['UserId'].nunique():,}"
+    )
+
+    col3.metric(
+        "Total Attractions",
+        f"{master_df['AttractionId'].nunique():,}"
+    )
+
+    col4.metric(
+        "Average Rating",
+        f"{master_df['Rating'].mean():.2f} / 5"
+    )
 
     st.subheader("📍 Attraction Visits by Location")
 
@@ -245,18 +321,33 @@ if page == "Data Overview":
 
     st.subheader("📋 Tourism Dataset Preview")
 
-    st.dataframe(master_df.head(20), use_container_width=True)
+    st.dataframe(
+        master_df.head(20),
+        width="stretch"
+    )
 
-# Rating Prediction Page
-if page == "Rating Prediction":
+
+# --------------------------------------------------
+# 8. RATING PREDICTION PAGE
+# --------------------------------------------------
+
+elif page == "Rating Prediction":
 
     st.header("⭐ Attraction Rating Prediction")
 
-    st.write("Enter visitor and attraction details to predict an attraction rating.")
+    st.write(
+        "Enter visitor and attraction details to predict an attraction rating."
+    )
 
-    visit_year = st.selectbox("Visit Year", sorted(master_df["VisitYear"].dropna().unique()))
+    visit_year = st.selectbox(
+        "Visit Year",
+        sorted(master_df["VisitYear"].dropna().unique())
+    )
 
-    visit_month = st.selectbox("Visit Month", list(range(1, 13)))
+    visit_month = st.selectbox(
+        "Visit Month",
+        list(range(1, 13))
+    )
 
     visit_quarter = ((visit_month - 1) // 3) + 1
 
@@ -289,7 +380,11 @@ if page == "Rating Prediction":
 
     if st.button("Predict Rating"):
 
-        input_data = pd.DataFrame(0, index=[0], columns=rating_model.feature_names_in_)
+        input_data = pd.DataFrame(
+            0,
+            index=[0],
+            columns=rating_model.feature_names_in_
+        )
 
         input_data["VisitYear"] = visit_year
         input_data["VisitMonth"] = visit_month
@@ -304,6 +399,7 @@ if page == "Rating Prediction":
         }
 
         for column, value in categorical_values.items():
+
             encoded_column = f"{column}_{value}"
 
             if encoded_column in input_data.columns:
@@ -312,16 +408,26 @@ if page == "Rating Prediction":
         prediction = rating_model.predict(input_data)[0]
 
         prediction = max(1, min(5, prediction))
-    
-        st.markdown(f'<div style="background-color:#E2F3E9; color:#123D2A; padding:18px; border-radius:10px; font-weight:bold;">Predicted Attraction Rating: {prediction:.2f} / 5</div>', unsafe_allow_html=True)
+
+        st.markdown(
+            f'<div class="result-card">'
+            f'Predicted Attraction Rating: {prediction:.2f} / 5'
+            f'</div>',
+            unsafe_allow_html=True
+        )
 
 
-# Visit Mode Classification Page
-if page == "Visit Mode Classification":
+# --------------------------------------------------
+# 9. VISIT MODE CLASSIFICATION PAGE
+# --------------------------------------------------
+
+elif page == "Visit Mode Classification":
 
     st.header("👥 Visit Mode Classification")
 
-    st.write("Predict the likely visitor category based on travel details.")
+    st.write(
+        "Predict the likely visitor category based on travel details."
+    )
 
     visit_year = st.selectbox(
         "Visit Year",
@@ -400,13 +506,18 @@ if page == "Visit Mode Classification":
         prediction = classification_model.predict(input_data)[0]
 
         st.markdown(
-    f'<div style="background-color:#E2F3E9; color:#123D2A; '
-    f'padding:18px; border-radius:10px; font-weight:bold;">'
-    f'Predicted Visit Mode: {prediction}</div>',
-    unsafe_allow_html=True
-)
-# Attraction Recommendation Page
-if page == "Attraction Recommendation":
+            f'<div class="result-card">'
+            f'Predicted Visit Mode: {prediction}'
+            f'</div>',
+            unsafe_allow_html=True
+        )
+
+
+# --------------------------------------------------
+# 10. ATTRACTION RECOMMENDATION PAGE
+# --------------------------------------------------
+
+elif page == "Attraction Recommendation":
 
     st.header("🏝️ Attraction Recommendation")
 
@@ -451,7 +562,11 @@ if page == "Attraction Recommendation":
         ).astype(int)
 
         recommendations = candidates.sort_values(
-            by=["SameType", "AverageRating", "TotalVisits"],
+            by=[
+                "SameType",
+                "AverageRating",
+                "TotalVisits"
+            ],
             ascending=[False, False, False]
         ).head(top_n)
 
@@ -467,12 +582,16 @@ if page == "Attraction Recommendation":
                     "TotalVisits"
                 ]
             ].reset_index(drop=True),
-            use_container_width=True
+            width="stretch"
         )
 
 
-# Project Footer
+# --------------------------------------------------
+# 11. PROJECT FOOTER
+# --------------------------------------------------
+
 st.divider()
+
 st.markdown(
     "<center>🌍 <b>Tourism Experience Analytics</b> | "
     "Classification, Prediction and Recommendation System</center>",
