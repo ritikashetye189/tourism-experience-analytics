@@ -138,6 +138,20 @@ p, label, span, li {
     color: #FFFFFF !important;
 }
 
+/* Light dropdown boxes */
+[data-baseweb="select"] > div {
+    background-color: #E3EDF5 !important;
+    color: #163A5F !important;
+    border: 1px solid #B8CCDC !important;
+}
+
+[data-baseweb="select"] span {
+    color: #163A5F !important;
+}
+
+[data-baseweb="select"] svg {
+    fill: #163A5F !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
