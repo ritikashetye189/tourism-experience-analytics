@@ -173,27 +173,27 @@ if page == "Home":
     
 with col1:
     st.markdown("""
-    <div style="background-color:#163A5F; padding:18px;
-                border-radius:10px; color:white;">
-        <h4 style="color:white !important;">⭐ Rating Prediction</h4>
+    <div style="background-color:#E3EDF5; padding:18px;
+                border-radius:10px; color:#163A5F;">
+        <h4 style="color:#163A5F !important;">⭐ Rating Prediction</h4>
     </div>
     """, unsafe_allow_html=True)
     st.write("Predict tourism attraction ratings using Machine Learning.")
 
 with col2:
     st.markdown("""
-    <div style="background-color:#163A5F; padding:18px;
-                border-radius:10px; color:white;">
-        <h4 style="color:white !important;">👥 Visit Mode Classification</h4>
+    <div style="background-color:#E3EDF5; padding:18px;
+                border-radius:10px; color:#163A5F;">
+        <h4 style="color:#163A5F !important;">👥 Visit Mode Classification</h4>
     </div>
     """, unsafe_allow_html=True)
     st.write("Predict visitor categories such as Family, Couples and Friends.")
 
 with col3:
     st.markdown("""
-    <div style="background-color:#163A5F; padding:18px;
-                border-radius:10px; color:white;">
-        <h4 style="color:white !important;">🏝️ Attraction Recommendation</h4>
+    <div style="background-color:#E3EDF5; padding:18px;
+                border-radius:10px; color:#163A5F;">
+        <h4 style="color:#163A5F !important;">🏝️ Attraction Recommendation</h4>
     </div>
     """, unsafe_allow_html=True)
     st.write("Discover popular attractions based on ratings and categories.")
