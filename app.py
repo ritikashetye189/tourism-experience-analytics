@@ -316,7 +316,20 @@ if page == "Rating Prediction":
 
         prediction = max(1, min(5, prediction))
 
-        st.success(f"Predicted Attraction Rating: {prediction:.2f} / 5")
+       st.markdown(
+    f"""
+    <div style="
+        background-color: #E2F3E9;
+        color: #123D2A;
+        padding: 18px;
+        border-radius: 10px;
+        font-weight: bold;
+    ">
+        Predicted Attraction Rating: {prediction:.2f} / 5
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 
 # Visit Mode Classification Page
