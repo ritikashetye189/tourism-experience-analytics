@@ -170,17 +170,34 @@ if page == "Home":
 
     col1, col2, col3 = st.columns(3)
 
-    with col1:
-        st.info("⭐ Rating Prediction")
-        st.write("Predict tourism attraction ratings using Machine Learning.")
+    
+with col1:
+    st.markdown("""
+    <div style="background-color:#163A5F; padding:18px;
+                border-radius:10px; color:white;">
+        <h4 style="color:white !important;">⭐ Rating Prediction</h4>
+    </div>
+    """, unsafe_allow_html=True)
+    st.write("Predict tourism attraction ratings using Machine Learning.")
 
-    with col2:
-        st.info("👥 Visit Mode Classification")
-        st.write("Predict visitor categories such as Family, Couples and Friends.")
+with col2:
+    st.markdown("""
+    <div style="background-color:#163A5F; padding:18px;
+                border-radius:10px; color:white;">
+        <h4 style="color:white !important;">👥 Visit Mode Classification</h4>
+    </div>
+    """, unsafe_allow_html=True)
+    st.write("Predict visitor categories such as Family, Couples and Friends.")
 
-    with col3:
-        st.info("🏝️ Attraction Recommendation")
-        st.write("Discover popular attractions based on ratings and categories.")
+with col3:
+    st.markdown("""
+    <div style="background-color:#163A5F; padding:18px;
+                border-radius:10px; color:white;">
+        <h4 style="color:white !important;">🏝️ Attraction Recommendation</h4>
+    </div>
+    """, unsafe_allow_html=True)
+    st.write("Discover popular attractions based on ratings and categories.")
+
 
     st.divider()
     st.subheader("Project Dataset Information")
