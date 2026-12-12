@@ -97,6 +97,37 @@ p, label, span, li {
 .stButton button p {
     color: #FFFFFF !important;
 }
+
+/* Make success and information messages readable */
+[data-testid="stAlert"] {
+    background-color: #E2F3E9 !important;
+}
+
+[data-testid="stAlert"] * {
+    color: #123D2A !important;
+}
+
+/* Make button text readable */
+.stButton button,
+.stButton button p,
+.stButton button span {
+    color: #FFFFFF !important;
+}
+
+/* Improve dropdown readability */
+[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+}
+
+[data-baseweb="select"] * {
+    color: #163A5F !important;
+}
+
+/* Improve text inside dark feature cards */
+.stMarkdown div[style*="background-color"] {
+    color: #FFFFFF !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
