@@ -317,6 +317,8 @@ if page == "Rating Prediction":
         prediction = max(1, min(5, prediction))
 
        st.markdown(
+    
+    st.markdown(
     f"""
     <div style="
         background-color: #E2F3E9;
