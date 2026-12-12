@@ -181,7 +181,7 @@ if page == "Home":
     col1, col2, col3 = st.columns(3)
 
     
-with col1:
+   with col1:
     st.markdown("""
     <div style="background-color:#E3EDF5; padding:18px;
                 border-radius:10px; color:#163A5F;">
@@ -190,7 +190,7 @@ with col1:
     """, unsafe_allow_html=True)
     st.write("Predict tourism attraction ratings using Machine Learning.")
 
-with col2:
+   with col2:
     st.markdown("""
     <div style="background-color:#E3EDF5; padding:18px;
                 border-radius:10px; color:#163A5F;">
@@ -199,7 +199,7 @@ with col2:
     """, unsafe_allow_html=True)
     st.write("Predict visitor categories such as Family, Couples and Friends.")
 
-with col3:
+   with col3:
     st.markdown("""
     <div style="background-color:#E3EDF5; padding:18px;
                 border-radius:10px; color:#163A5F;">
