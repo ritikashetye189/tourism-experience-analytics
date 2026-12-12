@@ -138,19 +138,15 @@ p, label, span, li {
     color: #FFFFFF !important;
 }
 
-/* Light dropdown boxes */
-[data-baseweb="select"] > div {
-    background-color: #E3EDF5 !important;
-    color: #163A5F !important;
-    border: 1px solid #B8CCDC !important;
+/* Light prediction result boxes */
+[data-testid="stAlert"] {
+    background-color: #E2F3E9 !important;
+    border: 1px solid #A8D5B8 !important;
 }
 
-[data-baseweb="select"] span {
-    color: #163A5F !important;
-}
-
-[data-baseweb="select"] svg {
-    fill: #163A5F !important;
+[data-testid="stAlert"] p {
+    color: #123D2A !important;
+    font-weight: bold !important;
 }
 </style>
 """, unsafe_allow_html=True)
